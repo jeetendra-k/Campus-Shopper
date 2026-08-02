@@ -10,21 +10,22 @@ import { pool } from "../db/index.js";
  */
 export const authenticate = async (req, res, next) => {
     // Check for X-User-ID header (custom header we'll add in frontend)
-    const userId = req.headers["x-user-id"];
+    const userId = req.get("X-User-ID") || req.get("x-user-id") || req.headers["x-user-id"];
 
     if (!userId) {
-        // If no header, we can't authenticate. 
-        // For protected routes, this results in 401.
-        // We attach null to req.user so controllers know auth failed.
         req.user = null;
         return next();
     }
 
     try {
-        // Fetch user with role for RBAC
-        const [users] = await pool.query("SELECT uid, name, email, role FROM users WHERE uid = ?", [userId]);
+        const numericUserId = Number(userId);
+        console.log("[Auth] X-User-ID header received:", userId, "parsed:", numericUserId);
+
+        // Fetch user for auth. Some databases may not include a role column.
+        const [users] = await pool.query("SELECT uid, name, email FROM users WHERE uid = ?", [numericUserId]);
         
         if (users.length === 0) {
+            console.log("[Auth] No user found for uid", numericUserId);
             req.user = null;
             return next();
         }
@@ -34,9 +35,10 @@ export const authenticate = async (req, res, next) => {
             uid: users[0].uid,
             name: users[0].name,
             email: users[0].email,
-            role: users[0].role || 'user'
+            role: 'user'
         };
 
+        console.log("[Auth] Authenticated user", req.user.uid, req.user.email);
         next();
     } catch (err) {
         console.error("Auth middleware error:", err);

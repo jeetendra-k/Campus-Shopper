@@ -49,8 +49,9 @@ export default function ProductDetails() {
     }, [id]);
 
     const user = currentUser;
-    const isBuyer = user?.uid === product?.reserved_by;
-    const isSeller = user?.uid === product?.sellerid;
+    const currentUserId = user?.uid != null ? String(user.uid) : null;
+    const isBuyer = currentUserId !== null && currentUserId === String(product?.reserved_by);
+    const isSeller = currentUserId !== null && currentUserId === String(product?.sellerid);
 
     useEffect(() => {
         if (!product) return;

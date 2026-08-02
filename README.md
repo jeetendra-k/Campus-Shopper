@@ -1,4 +1,4 @@
-# CampusKart Marketplace 🛒
+# Campus-Shopper 🛒
 
 A secure campus-based peer-to-peer marketplace platform for RVCE students to buy and sell used items with built-in gamification, trust scoring, and OTP-verified exchanges.
 
@@ -6,7 +6,7 @@ A secure campus-based peer-to-peer marketplace platform for RVCE students to buy
 
 ## 📋 Project Overview
 
-**CampusKart** is a full-stack marketplace application designed specifically for campus communities. Students can list single-unit products, coordinate in-person meetups, and complete secure exchanges using OTP verification.
+**Campus-Shopper** is a full-stack marketplace application designed specifically for campus communities. Students can list single-unit products, coordinate in-person meetups, and complete secure exchanges using OTP verification.
 
 ### Main Features
 
@@ -22,6 +22,7 @@ A secure campus-based peer-to-peer marketplace platform for RVCE students to buy
   - Leaderboard rankings
 - **Unified Dashboard**: View "My Listings", "Sold Items", and "My Purchases" in one place
 - **Transaction Management**: Complete reservation lifecycle with automatic cleanup of stale flows
+**Trust Review**: Auto trust scoring and review system.
 
 ---
 

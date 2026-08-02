@@ -28,8 +28,8 @@ ALTER TABLE products MODIFY COLUMN status
 
 -- Add reservation tracking columns
 ALTER TABLE products 
-  ADD COLUMN IF NOT EXISTS reserved_by INT DEFAULT NULL,
-  ADD COLUMN IF NOT EXISTS reserved_at DATETIME DEFAULT NULL;
+  ADD COLUMN reserved_by INT DEFAULT NULL,
+  ADD COLUMN reserved_at DATETIME DEFAULT NULL;
 
 -- Add foreign key for reserved_by if it doesn't exist
 ALTER TABLE products 
